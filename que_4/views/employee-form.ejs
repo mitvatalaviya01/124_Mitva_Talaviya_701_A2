@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .error { color: red; font-size: 0.9em; }
+</style>
+<body>
+    <h2>Add Employee</h2>
+
+<form method="POST" action="/employees/add">
+    <label>Name:</label>
+    <input type="text" name="name" value="<%= data?.name || '' %>">
+    <% if (errors?.name) { %>
+        <span class="error"><%= errors.name.msg %></span>
+    <% } %>
+    <br>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="<%= data?.email || '' %>">
+    <% if (errors?.email) { %>
+        <span class="error"><%= errors.email.msg %></span>
+    <% } %>
+    <br>
+
+    <label>Department:</label>
+    <input type="text" name="department" value="<%= data?.department || '' %>">
+    <% if (errors?.department) { %>
+        <span class="error"><%= errors.department.msg %></span>
+    <% } %>
+    <br>
+
+    <label>Basic Salary:</label>
+    <input type="number" name="basicSalary" value="<%= data?.basicSalary || '' %>">
+    <% if (errors?.basicSalary) { %>
+        <span class="error"><%= errors.basicSalary.msg %></span>
+    <% } %>
+    <br>
+
+    <label>HRA:</label>
+    <input type="number" name="hra" value="<%= data?.hra || '' %>">
+    <% if (errors?.hra) { %>
+        <span class="error"><%= errors.hra.msg %></span>
+    <% } %>
+    <br>
+
+    <label>DA:</label>
+    <input type="number" name="da" value="<%= data?.da || '' %>">
+    <% if (errors?.da) { %>
+        <span class="error"><%= errors.da.msg %></span>
+    <% } %>
+    <br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

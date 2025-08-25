@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h2>Employees</h2>
+
+<a class="btn" href="/employees/add">Add Employee</a>
+
+<table border="1" width="100%">
+    <thead>
+        <tr>
+            <th>Emp ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Total Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    <% employees.forEach(emp => { %>
+        <tr>
+            <td><%= emp.empId %></td>
+            <td><%= emp.name %></td>
+            <td><%= emp.email %></td>
+            <td><%= emp.department %></td>
+            <td><%= emp.totalSalary %></td>
+            <td>
+                <a href="/employees/edit/<%= emp._id %>">Edit | </a>
+                <a href="/employees/delete/<%= emp._id %>" onclick="return confirm('Delete this employee?')">Delete</a>
+            </td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+ 
+</body>
+</html>

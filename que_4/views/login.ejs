@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <style>
+        .error { color: red; font-size: 0.9em; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Login here!</h2>
+
+    <% if (message) { %>
+        <div class="error"><%= message %></div>
+    <% } %>
+
+    <form method="POST" action="/login">
+        <label>Username:</label>
+        <input type="text" name="username" value="<%= data?.username || '' %>">
+        <% if (errors?.username) { %>
+            <span class="error"><%= errors.username.msg %></span>
+        <% } %>
+        <br>
+
+        <label>Password:</label>
+        <input type="password" name="password" value="<%= data?.password || '' %>">
+        <% if (errors?.password) { %>
+            <span class="error"><%= errors.password.msg %></span>
+        <% } %>
+        <br>
+
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

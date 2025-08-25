@@ -1,0 +1,8 @@
+
+    Username: abc
+    Email: abc@gmail.com
+    Gender: female
+    Hobbies: reading, sports
+    Profile Pic: 1756109171909.png
+    Other Pics: 1756109171911.png, 1756109171913.png
+    

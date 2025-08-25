@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Registration Successful</title>
+  </head>
+  <body>
+    <h1>User Data</h1>
+    <table border="1" cellpadding="5">
+      <tr>
+        <th>Username</th>
+        <td><%= data.username %></td>
+      </tr>
+      <tr>
+        <th>Email</th>
+        <td><%= data.email %></td>
+      </tr>
+      <tr>
+        <th>Gender</th>
+        <td><%= data.gender %></td>
+      </tr>
+      <tr>
+        <th>Hobbies</th>
+        <td>
+          <%= Array.isArray(data.hobbies) ? data.hobbies.join(", ") :
+          data.hobbies %>
+        </td>
+      </tr>
+      <tr>
+        <th>Profile Pic</th>
+        <td><img src="/<%= profilePic %>" width="100" /></td>
+      </tr>
+      <tr>
+        <th>Other Pics</th>
+        <td>
+          <% otherPics.forEach(pic => { %>
+          <img src="/<%= pic %>" width="100" />
+          <% }) %>
+        </td>
+      </tr>
+    </table>
+
+    <br />
+    <a href="/download/<%= downloadFile.split('/').pop() %>"></a>
+      Download User Data</a
+    >
+  </body>
+</html>

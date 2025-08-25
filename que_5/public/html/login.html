@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Employee Login - ERP System</title>
+	<body>
+</head>
+<body>
+	<div class="login-container">
+		<h2>Employee Login</h2>
+		<form id="employeeLoginForm">
+			<div class="form-group">
+				<label for="empid">EmpID</label>
+				<input type="text" id="empid" name="empid" required autofocus>
+			</div>
+			<div class="form-group">
+				<label for="password">Password</label>
+				<input type="password" id="password" name="password" required>
+			</div>
+			<div class="error-message" id="errorMsg"></div>
+			<button type="submit" class="login-btn">Login</button>
+		</form>
+	</div>
+	<script>
+		document.getElementById('employeeLoginForm').addEventListener('submit', async function(e) {
+			e.preventDefault();
+			const empid = document.getElementById('empid').value;
+			const password = document.getElementById('password').value;
+			const errorMsg = document.getElementById('errorMsg');
+			errorMsg.textContent = '';
+			try {
+				const res = await fetch('/employee/login', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ empid, password })
+				});
+				const data = await res.json();
+				if (res.ok) {
+					window.location.href = '/profile.html';
+				} else {
+					errorMsg.textContent = data.msg || 'Login failed';
+				}
+			} catch (err) {
+				errorMsg.textContent = 'Server error. Please try again.';
+			}
+		});
+	</script>
+</body>
+</html>

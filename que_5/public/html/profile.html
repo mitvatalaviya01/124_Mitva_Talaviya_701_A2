@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Employee Profile - ERP System</title>
+	<body>
+</head>
+<body>
+	<div class="profile-card">
+		<h3>Employee Profile</h3>
+		<p><strong>Employee ID:</strong> <span id="empId"></span></p>
+		<p><strong>Name:</strong> <span id="name"></span></p>
+		<p><strong>Email:</strong> <span id="email"></span></p>
+		<p><strong>Department:</strong> <span id="department"></span></p>
+		<p><strong>Basic Salary:</strong> ₹<span id="basicSalary"></span></p>
+		<p><strong>HRA:</strong> ₹<span id="hra"></span></p>
+		<p><strong>DA:</strong> ₹<span id="da"></span></p>
+		<p><strong>Total Salary:</strong> ₹<span id="totalSalary"></span></p>
+		<button class="logout-btn" onclick="logout()">Logout</button>
+		</div>
+		<div style=" margin-top:20px;">
+			<a href="/leave.html" style="color:#007bff; font-weight:bold;">Apply for Leave</a>
+		</div>
+	<script>
+		async function fetchProfile() {
+			try {
+				const res = await fetch('/employee/profile', { credentials: 'include' });
+				if (!res.ok) throw new Error('Not logged in');
+				const data = await res.json();
+				document.getElementById('empId').textContent = data.empId || '';
+				document.getElementById('name').textContent = data.name || '';
+				document.getElementById('email').textContent = data.email || '';
+				document.getElementById('department').textContent = data.department || '';
+				document.getElementById('basicSalary').textContent = data.basicSalary || '';
+				document.getElementById('hra').textContent = data.hra || '';
+				document.getElementById('da').textContent = data.da || '';
+				document.getElementById('totalSalary').textContent = data.totalSalary || '';
+			} catch (err) {
+				window.location.href = '/login.html';
+			}
+		}
+		function logout() {
+			window.location.href = '/employee/logout';
+		}
+		fetchProfile();
+	</script>
+</body>
+</html>
